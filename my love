@@ -1,0 +1,677 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Моя любимая ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --pink: #f6b7c7;
+  --dark: #783d55;
+  --cream: #fff8f7;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: #fce9ed;
+  color: var(--dark);
+  overflow: hidden;
+}
+
+/* ФОН */
+
+.background {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, #ffe5eb, transparent 40%),
+    radial-gradient(circle at 80% 80%, #f8d4e0, transparent 40%),
+    linear-gradient(135deg, #fff8f5, #f8dce5);
+  z-index: -2;
+}
+
+.hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.heart {
+  position: absolute;
+  bottom: -50px;
+  color: #e69ab0;
+  opacity: .35;
+  animation: fly 12s linear infinite;
+}
+
+@keyframes fly {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% { opacity: .4; }
+  85% { opacity: .3; }
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* СЛАЙДЫ */
+
+.slider {
+  height: 100svh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 25px 110px;
+  text-align: center;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(70px) scale(.96);
+
+  transition:
+    opacity .7s ease,
+    transform .8s cubic-bezier(.2,.8,.2,1),
+    visibility .7s;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0) scale(1);
+  z-index: 2;
+}
+
+.slide.exit {
+  transform: translateX(-70px) scale(.96);
+}
+
+.content {
+  max-width: 760px;
+  width: 100%;
+}
+
+.small-title {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #b17b91;
+  margin-bottom: 25px;
+  animation: appear 1s both;
+}
+
+h1 {
+  font-size: clamp(45px, 9vw, 85px);
+  font-weight: normal;
+  line-height: 1.1;
+  margin-bottom: 25px;
+  color: #793d55;
+  animation: appear 1s .15s both;
+}
+
+h2 {
+  font-size: clamp(34px, 6vw, 55px);
+  font-weight: normal;
+  margin-bottom: 25px;
+  animation: appear 1s .15s both;
+}
+
+.description {
+  font-size: clamp(17px, 3vw, 23px);
+  line-height: 1.8;
+  max-width: 650px;
+  margin: auto;
+  color: #795768;
+  animation: appear 1s .3s both;
+}
+
+.big-heart {
+  font-size: 75px;
+  margin-bottom: 25px;
+  display: inline-block;
+  animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  15% { transform: scale(1.17); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.1); }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* КНОПКИ */
+
+.navigation {
+  position: fixed;
+  bottom: 30px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  z-index: 20;
+}
+
+.nav-btn {
+  border: 1px solid #d99caf;
+  background: #ffffffc9;
+  color: #793d55;
+  border-radius: 40px;
+  padding: 13px 23px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.nav-btn:hover {
+  background: #793d55;
+  color: white;
+  transform: translateY(-3px);
+}
+
+.nav-btn:disabled {
+  opacity: .35;
+  cursor: default;
+  transform: none;
+}
+
+.counter {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  color: #966b7e;
+  min-width: 45px;
+}
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  background: #c77f99;
+  width: 0;
+  transition: width .6s;
+  z-index: 30;
+}
+
+/* КАРТОЧКИ */
+
+.memory-box {
+  background: #ffffffa8;
+  padding: 30px;
+  border: 1px solid #f0ccd7;
+  border-radius: 25px;
+  max-width: 600px;
+  margin: 30px auto 0;
+  box-shadow: 0 15px 40px #9f5d7615;
+  animation: appear 1s .4s both;
+}
+
+.memory-box p {
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+/* ПИСЬМО */
+
+.letter-paper {
+  background: #fffdfb;
+  border-radius: 8px;
+  padding: clamp(25px, 6vw, 55px);
+  max-width: 650px;
+  max-height: 65vh;
+  overflow-y: auto;
+  text-align: left;
+  box-shadow: 0 20px 70px #8c52651f;
+  border: 1px solid #f0d8dc;
+  transform: rotate(-1deg);
+  animation: letterOpen 1.2s both;
+}
+
+@keyframes letterOpen {
+  from {
+    opacity: 0;
+    transform: translateY(60px) rotate(4deg) scale(.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-1deg) scale(1);
+  }
+}
+
+.letter-paper p {
+  font-size: 17px;
+  line-height: 1.9;
+  margin-bottom: 17px;
+}
+
+.letter-paper .greeting {
+  font-size: 27px;
+  color: #a45170;
+  margin-bottom: 25px;
+}
+
+.letter-paper .end {
+  text-align: right;
+  font-style: italic;
+  color: #a45170;
+}
+
+/* ФИНАЛ */
+
+.final-heart {
+  font-size: 100px;
+  animation: heartbeat 1.5s infinite;
+}
+
+.final-text {
+  font-size: clamp(35px, 7vw, 70px);
+  line-height: 1.3;
+  margin: 20px 0;
+}
+
+@media(max-width: 600px) {
+  .slide {
+    padding: 25px 20px 115px;
+  }
+
+  .navigation {
+    bottom: 20px;
+    gap: 10px;
+  }
+
+  .nav-btn {
+    padding: 12px 17px;
+  }
+
+  .letter-paper {
+    max-height: 58vh;
+  }
+
+  .letter-paper p {
+    font-size: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="hearts" id="hearts"></div>
+<div class="progress" id="progress"></div>
+
+<div class="slider">
+
+  <!-- СЛАЙД 1 -->
+
+  <section class="slide active">
+    <div class="content">
+      <div class="small-title">Для самого дорогого человека</div>
+
+      <div class="big-heart">❤️</div>
+
+      <h1>Моей любимой</h1>
+
+      <p class="description">
+        Я создал эту маленькую историю,
+        чтобы рассказать тебе о том,
+        насколько сильно ты мне дорога.
+      </p>
+    </div>
+  </section>
+
+  <!-- СЛАЙД 2 -->
+
+  <section class="slide">
+    <div class="content">
+      <div class="small-title">Наша история</div>
+
+      <h2>Полтора года вместе...</h2>
+
+      <p class="description">
+        Кажется, совсем недавно мы начали
+        наш совместный путь.
+        А теперь у нас за плечами столько
+        воспоминаний, эмоций и моментов,
+        которые навсегда останутся в моём сердце.
+      </p>
+
+      <div class="memory-box">
+        <p>
+          И знаешь, я очень рад, что однажды
+          в моей жизни появилась именно ты. ❤️
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- СЛАЙД 3 -->
+
+  <section class="slide">
+    <div class="content">
+      <div class="small-title">Спасибо тебе</div>
+
+      <h2>Ты столько для меня сделала</h2>
+
+      <p class="description">
+        Ты помогала мне, поддерживала,
+        была рядом в непростые моменты.
+        Ты верила в меня, когда мне самому
+        было сложно поверить в себя.
+      </p>
+
+      <div class="big-heart">💗</div>
+
+      <p class="description">
+        Я замечаю всё. И я безумно благодарен
+        тебе за твою заботу.
+      </p>
+    </div>
+  </section>
+
+  <!-- СЛАЙД 4 -->
+
+  <section class="slide">
+    <div class="content">
+      <div class="small-title">Самое важное</div>
+
+      <h2>Я горжусь нами</h2>
+
+      <p class="description">
+        Мы прошли через многое.
+        Были разные ситуации, трудности,
+        переживания и радостные моменты.
+      </p>
+
+      <div class="memory-box">
+        <p>
+          Но для меня самое главное —
+          что мы есть друг у друга.
+          Я дорожу каждым днём рядом с тобой.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- СЛАЙД 5 -->
+
+  <section class="slide">
+    <div class="content">
+      <div class="small-title">Мои чувства</div>
+
+      <div class="big-heart">💕</div>
+
+      <h2>Ты — особенная</h2>
+
+      <p class="description">
+        Мне нравится твоя улыбка,
+        твой голос, твои объятия,
+        твоя забота и даже самые
+        обычные моменты рядом с тобой.
+      </p>
+
+      <div class="memory-box">
+        <p>
+          С тобой даже простые дни
+          становятся особенными.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- СЛАЙД 6: ПИСЬМО -->
+
+  <section class="slide">
+    <div class="content">
+
+      <div class="small-title">Немного от сердца</div>
+
+      <h2>Письмо для тебя 💌</h2>
+
+      <div class="letter-paper">
+
+        <p class="greeting">Моя любимая!</p>
+
+        <p>
+          Я хочу сказать тебе то, что иногда
+          не получается выразить обычными словами.
+        </p>
+
+        <p>
+          За эти полтора года ты стала для меня
+          невероятно близким человеком.
+          Мы многое пережили, многое прошли,
+          и я благодарен судьбе за каждый
+          момент, который связан с тобой.
+        </p>
+
+        <p>
+          Спасибо тебе за помощь, за поддержку,
+          за терпение и за то, что ты была рядом.
+          Я помню, сколько раз ты помогала мне,
+          сколько раз поддерживала и сколько
+          добра подарила моей жизни.
+        </p>
+
+        <p>
+          Я хочу, чтобы ты всегда чувствовала,
+          насколько сильно я тебя люблю.
+          Чтобы ты никогда не сомневалась
+          в том, что ты очень важна для меня.
+        </p>
+
+        <p>
+          Я хочу вместе с тобой создавать
+          новые воспоминания, смеяться,
+          путешествовать, обниматься,
+          радоваться мелочам и просто
+          наслаждаться тем, что мы вместе.
+        </p>
+
+        <p>
+          Спасибо тебе за наши полтора года.
+          Спасибо за то, что ты именно такая.
+          Я очень сильно тебя люблю! ❤️
+        </p>
+
+        <p class="end">
+          С любовью, твой человек. ❤️
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- СЛАЙД 7: ФИНАЛ -->
+
+  <section class="slide">
+    <div class="content">
+
+      <div class="final-heart">❤️</div>
+
+      <div class="small-title">И напоследок</div>
+
+      <div class="final-text">
+        Я люблю тебя!
+      </div>
+
+      <p class="description">
+        Полтора года — это только начало
+        нашей большой истории.
+        И я очень счастлив, что пишу её
+        вместе именно с тобой.
+      </p>
+
+      <div class="memory-box">
+        <p>
+          Ты — моё любимое совпадение
+          и самый дорогой человек.
+          <br><br>
+          Спасибо, что ты есть. ❤️
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<!-- НАВИГАЦИЯ -->
+
+<div class="navigation">
+
+  <button class="nav-btn" id="prev" onclick="changeSlide(-1)">
+    ← Назад
+  </button>
+
+  <div class="counter" id="counter">
+    1 / 7
+  </div>
+
+  <button class="nav-btn" id="next" onclick="changeSlide(1)">
+    Далее →
+  </button>
+
+</div>
+
+<script>
+
+const slides = document.querySelectorAll('.slide');
+const counter = document.getElementById('counter');
+const progress = document.getElementById('progress');
+const prev = document.getElementById('prev');
+const next = document.getElementById('next');
+
+let current = 0;
+let busy = false;
+
+function update() {
+  slides.forEach((slide, index) => {
+    slide.classList.remove('active', 'exit');
+
+    if (index === current) {
+      slide.classList.add('active');
+    }
+  });
+
+  counter.textContent = `${current + 1} / ${slides.length}`;
+
+  progress.style.width =
+    `${((current + 1) / slides.length) * 100}%`;
+
+  prev.disabled = current === 0;
+  next.textContent =
+    current === slides.length - 1
+      ? 'Сначала ↻'
+      : 'Далее →';
+}
+
+function changeSlide(direction) {
+  if (busy) return;
+
+  busy = true;
+
+  const oldSlide = slides[current];
+
+  oldSlide.classList.remove('active');
+
+  if (direction > 0) {
+    oldSlide.classList.add('exit');
+  }
+
+  current += direction;
+
+  if (current < 0) current = 0;
+
+  if (current >= slides.length) current = 0;
+
+  update();
+
+  setTimeout(() => {
+    busy = false;
+  }, 750);
+}
+
+// ПЕРЕЛИСТЫВАНИЕ КЛАВИАТУРОЙ
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') changeSlide(1);
+  if (e.key === 'ArrowLeft') changeSlide(-1);
+});
+
+// СВАЙП НА ТЕЛЕФОНЕ
+
+let touchStart = 0;
+
+document.addEventListener('touchstart', (e) => {
+  touchStart = e.changedTouches[0].screenX;
+}, {passive: true});
+
+document.addEventListener('touchend', (e) => {
+  const touchEnd = e.changedTouches[0].screenX;
+  const difference = touchStart - touchEnd;
+
+  if (Math.abs(difference) > 70) {
+    if (difference > 0) changeSlide(1);
+    else changeSlide(-1);
+  }
+}, {passive: true});
+
+// ЛЕТАЮЩИЕ СЕРДЕЧКИ
+
+const hearts = document.getElementById('hearts');
+
+for (let i = 0; i < 22; i++) {
+  const heart = document.createElement('div');
+
+  heart.className = 'heart';
+  heart.textContent = ['♥', '♡', '❤'][i % 3];
+
+  heart.style.left = Math.random() * 100 + '%';
+  heart.style.fontSize = (15 + Math.random() * 25) + 'px';
+  heart.style.animationDuration = (8 + Math.random() * 12) + 's';
+  heart.style.animationDelay = (Math.random() * 12) + 's';
+
+  hearts.appendChild(heart);
+}
+
+update();
+
+</script>
+
+</body>
+</html>
